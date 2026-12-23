@@ -1,0 +1,752 @@
+.journey {
+  --lime: #b6ff36;
+  --ink: #080d0c;
+  --paper: #f5f7f6;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: 2.25vw 2.5vw 4vw;
+  color: var(--paper);
+  background:
+    radial-gradient(ellipse at 20% 0%, #17351f66, transparent 37%),
+    radial-gradient(ellipse at 82% 59%, #0e33286b, transparent 50%),
+    linear-gradient(125deg, #080d0c, #06100e 60%, #080d0c);
+  font-size: clamp(15px, 1.14vw, 28px);
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+}
+.environment {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -2;
+  pointer-events: none;
+}
+.journey:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(circle, #c4f58f36 0.7px, transparent 1px) 0 0/71px
+    83px;
+  mask-image: linear-gradient(#000, transparent 23%, transparent 68%, #000);
+}
+.journey p {
+  color: #e3e3e3;
+  margin: 0;
+}
+.journey :is(h1, h2, h3) {
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
+}
+.top,
+.timeline,
+.company,
+.stat,
+.top small,
+.button {
+  display: flex;
+  align-items: center;
+}
+.top,
+.timeline {
+  margin-inline: 2vw;
+}
+.top {
+  justify-content: space-between;
+  gap: 2vw;
+}
+.top small {
+  font-size: clamp(11px, 0.83vw, 19px);
+  gap: 1em;
+  color: var(--lime);
+  letter-spacing: 0.21em;
+}
+.top small:before {
+  content: "";
+  width: 2.6em;
+  height: 1.5px;
+  background: currentColor;
+}
+.top h1,
+.stat strong {
+  background: linear-gradient(#efffc9 5%, #d3e59e 50%, #f0ffcf);
+  color: transparent;
+  background-clip: text;
+  font-size: 4.14vw;
+  letter-spacing: -0.055em;
+  font-weight: 850;
+}
+.top h1 {
+  margin: 0.42vw 0 0.24vw;
+}
+.top p,
+.stat {
+  font-size: 1.3vw;
+}
+.stat {
+  margin-top: 1vw;
+  animation: enter 0.7s 0.12s both;
+}
+.stat strong {
+  line-height: 1.12;
+  border-left: 1px solid #dfefdbb5;
+  padding: 0 1.6vw 0 2.4vw;
+  font-size: 4.35vw;
+  white-space: nowrap;
+}
+.stat > div {
+  padding: 0 0.8vw 0 1.55vw;
+  border-left: 1px solid #dfefdb60;
+  animation: enter 0.7s 0.22s both;
+}
+.company {
+  gap: 0.9vw;
+  font-size: 1.18vw;
+  margin-top: 0.68vw;
+}
+.company svg,
+.button svg {
+  height: 1.17em;
+  width: 1.17em;
+  color: var(--lime);
+}
+.company i {
+  height: 1em;
+  width: 1px;
+  background: #dfefdb88;
+  margin: 0 0.75vw;
+}
+.timeline {
+  gap: 0.55em;
+  font-weight: 750;
+  margin-block: 2vw 1.67vw;
+}
+.timeline i {
+  display: block;
+  margin: 0 1.45vw 0 0.45vw;
+  width: 0.86em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(130deg, #efffa2, #93d617);
+  box-shadow:
+    0 0 0 0.46em #b6ff3621,
+    0 0 24px #aaf52340;
+}
+.timeline b,
+.workflow li:not(:last-child):after {
+  background:
+    linear-gradient(90deg, transparent, #eaffbb, transparent) no-repeat,
+    #d6e9dc9c;
+  background-size: 16% 100%;
+  height: 1px;
+  animation: beam 5s linear infinite;
+}
+.timeline b {
+  flex: 1;
+  margin-left: 0.36em;
+}
+.cards {
+  display: grid;
+  grid-auto-rows: 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.36vw;
+}
+.card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 2.12vw 2.05vw 1.65vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid transparent;
+  border-radius: clamp(14px, 1.1vw, 25px);
+  background:
+    linear-gradient(155deg, #132620, #091512 33%, #07110f 73%, #10201a)
+      padding-box,
+    linear-gradient(
+        119deg,
+        #c0e7b9,
+        #507b65 15%,
+        #447560 55%,
+        #8bb691 86%,
+        #426950
+      )
+      border-box;
+  box-shadow:
+    inset 0 3px 28px #5faf6a10,
+    0 10px 30px #0002;
+  transition:
+    transform 0.44s ease,
+    box-shadow 0.4s,
+    border-color 0.4s;
+}
+.card:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(
+      ellipse at calc(50% + var(--mx, 0.25) * 100%)
+        calc(50% + var(--my, -0.5) * 100%),
+      #a8ff5820,
+      transparent 42%
+    ),
+    radial-gradient(ellipse at 80% 93%, #85e93513, transparent 46%);
+}
+.card:after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #edfbc0 50%, transparent) 50%
+    0/30% 100% no-repeat;
+  filter: drop-shadow(0 0 3px #d4ffa2);
+  transition: background-position 0.4s;
+}
+.card:hover:after {
+  background-position: calc(50% + var(--mx, 0) * 130%) 0;
+}
+.card:is(:hover, :focus-within) {
+  transform: perspective(1300px) rotateX(calc(var(--my, 0) * -4deg))
+    rotateY(calc(var(--mx, 0) * 4deg));
+  border-color: #c7ff8caa;
+  box-shadow:
+    0 12px 36px #0005,
+    inset 0 0 32px #a1ec4310;
+}
+.card h2 {
+  font-size: clamp(22px, 1.95vw, 48px);
+  letter-spacing: -0.042em;
+}
+.card p {
+  margin: 0.56em 0 1.1em;
+  max-width: 48%;
+}
+.card h3 {
+  font-size: 0.98em;
+  color: var(--lime);
+  letter-spacing: -0.02em;
+}
+.card ul {
+  font-size: clamp(13px, 1vw, 24px);
+  margin: 0.55em 0 1.42em;
+  display: grid;
+  gap: 0.36em;
+  width: 49%;
+  line-height: 1.42;
+}
+.card li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.94em;
+  color: var(--paper);
+}
+.card li:before {
+  content: "";
+  flex: none;
+  width: 0.37em;
+  height: 0.37em;
+  align-self: flex-start;
+  margin-top: 0.54em;
+  border-radius: 100%;
+  background: var(--lime);
+}
+.button {
+  margin-top: auto;
+  border: 1px solid var(--lime);
+  font-size: clamp(14px, 1.04vw, 24px);
+  line-height: 1.2;
+  font-weight: 700;
+  gap: 0.92em;
+  min-height: 44px;
+  padding: 0.72em 1em;
+  border-radius: 0.55em;
+  background: #07100eab;
+  transition: all 0.32s ease;
+}
+.button svg {
+  transition:
+    transform 0.3s,
+    color 0.3s;
+}
+.button:is(:hover, :focus-visible) {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 0 22px #b6ff363d;
+  transform: translate(calc(var(--mx, 0) * 10px), calc(var(--my, 0) * 8px));
+}
+.button:is(:hover, :focus-visible) svg {
+  color: inherit;
+}
+.button:hover svg:last-child {
+  transform: translate(2px, -2px);
+}
+.device {
+  position: absolute;
+  width: 54%;
+  right: 0;
+  bottom: -3%;
+  aspect-ratio: 1;
+  z-index: -1;
+  pointer-events: none;
+  transform: translate(calc(var(--mx, 0) * 9px), calc(var(--my, 0) * 6px));
+  transition: transform 0.44s;
+}
+.device:after {
+  content: "";
+  position: absolute;
+  top: -3%;
+  right: 2%;
+  width: 17%;
+  height: 12%;
+  background:
+    radial-gradient(ellipse 16% 42% at 17% 50%, #74991177, transparent),
+    radial-gradient(ellipse 17% 50% at 48% 25%, #76ab2055, transparent),
+    radial-gradient(ellipse 18% 50% at 80% 15%, #95c74a66, transparent);
+  filter: blur(3px);
+  transform: rotate(42deg);
+}
+.device img {
+  width: 100%;
+  height: auto;
+}
+.phone,
+.laptop {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(black 79%, transparent 98%);
+}
+.phone {
+  animation: float 5s ease-in-out infinite alternate;
+  inset: 1% 3% 0 -1%;
+}
+.plot,
+.orbit,
+.scan,
+.symbol,
+.window {
+  position: absolute;
+}
+.plot {
+  inset: 0;
+  width: 100%;
+  fill: none;
+  stroke: #fcffbc;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 6px #c6ff20);
+}
+.plot path {
+  stroke-dasharray: 0.18 0.82;
+  animation: draw 3s ease-in-out infinite;
+}
+.orbit {
+  width: 97%;
+  height: 26%;
+  top: 45%;
+  left: -3%;
+  border-radius: 50%;
+  border-bottom: 1px solid #daff6aaa;
+  filter: drop-shadow(0 0 5px #c3ff26);
+  mask-image: linear-gradient(
+    90deg,
+    #000,
+    transparent 23%,
+    transparent 72%,
+    #000
+  );
+  animation: spin 7s ease-in-out infinite alternate;
+}
+.scan {
+  top: 27%;
+  left: 48%;
+  height: 1%;
+  width: 14%;
+  background: #d8ff45;
+  box-shadow: 0 0 8px #a4ff35;
+  transform: rotate(5deg);
+  animation: typing 3s ease-in-out infinite;
+}
+.window,
+.symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9%;
+  border-radius: 12%;
+  background: linear-gradient(145deg, #baf48f35, #13281b9e 50%, #92c18c4d);
+  border: 1px solid #d0ebc8cc;
+  backdrop-filter: blur(5px);
+  box-shadow:
+    inset 2px 1px 4px #fff4,
+    0 10px 21px #0005;
+  transform: translate(calc(var(--mx, 0) * -19px), calc(var(--my, 0) * -16px))
+    skewY(9deg);
+  transition: transform 0.4s;
+  animation: float 4s ease-in-out infinite alternate;
+}
+.symbol {
+  top: 32%;
+  left: 13%;
+  width: 18%;
+  aspect-ratio: 1;
+  color: var(--lime);
+}
+.symbol svg {
+  width: 58%;
+  height: auto;
+}
+.window {
+  top: 11%;
+  right: 10%;
+  width: 31%;
+  aspect-ratio: 1.43;
+  color: #cfe1c7ab;
+  animation-delay: -2s;
+}
+.window svg {
+  width: 38%;
+  height: auto;
+  margin-top: 12%;
+}
+.window i {
+  position: absolute;
+  top: 11%;
+  left: 8%;
+  width: 21%;
+  height: 5%;
+  background: radial-gradient(circle, #e4ff85 30%, transparent 40%) 0 0/33% 100%;
+}
+.window b {
+  width: 31%;
+  height: 40%;
+  margin-top: 13%;
+  background: repeating-linear-gradient(currentColor 0 9%, transparent 9% 29%);
+}
+.workflow {
+  margin: 1.65vw auto 0;
+  padding-top: 0.9vw;
+  text-align: center;
+  border-top: 1px solid #769c7e22;
+}
+.workflow h2 {
+  font-size: clamp(27px, 2.34vw, 60px);
+  letter-spacing: -0.025em;
+}
+.workflow > p {
+  font-size: 1.12em;
+  margin: 0.26em auto 0.65em;
+}
+.workflow ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: auto;
+  width: 76%;
+}
+.workflow li {
+  position: relative;
+  border-radius: 12px;
+  outline-offset: 3px;
+}
+.workflow li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  top: 31%;
+  left: 82%;
+  width: 36%;
+  height: 2px;
+  background-color: #9ade2e;
+  animation-duration: 2.2s;
+}
+.workflow li:nth-child(2):after {
+  animation-delay: 0.74s;
+}
+.workflow li:nth-child(3):after {
+  animation-delay: 1.48s;
+}
+.platform {
+  width: 48%;
+  display: block;
+  margin: auto;
+  overflow: visible;
+  transition:
+    filter 0.35s,
+    transform 0.35s;
+}
+.floating {
+  animation: float 3s ease-in-out infinite alternate;
+}
+.workflow li:nth-child(even) .floating {
+  animation-delay: -1.5s;
+}
+.workflow h3 {
+  font-size: 1.2em;
+  letter-spacing: -0.025em;
+  color: var(--paper);
+  transition: color 0.3s;
+}
+.workflow li p {
+  font-size: 0.89em;
+  margin-top: 0.25em;
+}
+.workflow li:is(:hover, :focus-visible, :active) .platform {
+  filter: drop-shadow(0 0 14px #b6ff3655);
+  transform: translateY(-4px) scale(1.05);
+}
+.workflow li:is(:hover, :focus-visible, :active) h3 {
+  color: var(--lime);
+}
+.top > div:first-child,
+.timeline[data-seen],
+.card[data-seen],
+.workflow[data-seen] {
+  animation: enter 0.62s ease-out backwards;
+}
+.journey [data-paused],
+.journey [data-paused] *,
+.journey [data-paused] *:after {
+  animation-play-state: paused;
+}
+@keyframes enter {
+  from {
+    opacity: 0.1;
+    translate: 0 12px;
+  }
+}
+@keyframes beam {
+  from {
+    background-position: -30% 0;
+  }
+  to {
+    background-position: 130% 0;
+  }
+}
+@keyframes float {
+  from {
+    translate: 0 -2%;
+  }
+  to {
+    translate: 0 2%;
+  }
+}
+@keyframes spin {
+  from {
+    rotate: -12deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes typing {
+  0%,
+  100% {
+    width: 0;
+    opacity: 0;
+  }
+  45%,
+  85% {
+    width: 14%;
+    opacity: 0.75;
+  }
+}
+@media (max-width: 1180px) {
+  .card ul {
+    width: 51%;
+  }
+  .device {
+    width: 50%;
+    bottom: 3%;
+  }
+  .card p {
+    max-width: 52%;
+  }
+  .workflow ol {
+    width: 88%;
+  }
+  .stat,
+  .top p {
+    font-size: 15px;
+  }
+  .company {
+    font-size: 14px;
+  }
+}
+@media (max-width: 960px) {
+  .journey {
+    padding: 34px 4vw 48px;
+  }
+  .top,
+  .timeline {
+    margin-inline: 0;
+  }
+  .timeline {
+    margin: 30px 0 24px 7px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .card {
+    padding: 4vw;
+  }
+  .card h2 {
+    font-size: clamp(24px, 4vw, 32px);
+  }
+  .card p {
+    font-size: 17px;
+    max-width: 48%;
+  }
+  .card ul {
+    font-size: 15px;
+    width: 49%;
+  }
+  .device {
+    width: 50%;
+    bottom: -1%;
+    max-width: 385px;
+  }
+  .workflow {
+    margin-top: 32px;
+    padding-top: 25px;
+  }
+  .workflow ol {
+    width: 100%;
+  }
+  .workflow li p {
+    font-size: 13px;
+  }
+  .workflow > p {
+    margin-bottom: 22px;
+  }
+  .top h1,
+  .stat strong {
+    font-size: 5vw;
+  }
+}
+@media (max-width: 740px) {
+  .top {
+    display: block;
+  }
+  .top h1 {
+    font-size: clamp(39px, 10vw, 56px);
+    margin: 8px 0;
+  }
+  .stat {
+    margin-top: 22px;
+    gap: 15px;
+  }
+  .stat strong {
+    font-size: clamp(31px, 8vw, 45px);
+    border: 0;
+    padding: 0;
+  }
+  .stat > div {
+    padding-left: 14px;
+    font-size: 14px;
+  }
+  .company {
+    gap: 7px;
+    margin-top: 5px;
+    font-size: 13px;
+  }
+  .workflow ol {
+    grid-template-columns: 1fr 1fr;
+    gap: 26px 0;
+  }
+  .workflow li:nth-child(2):after {
+    display: none;
+  }
+  .platform {
+    width: min(68%, 130px);
+  }
+  .workflow li:not(:last-child):after {
+    left: 88%;
+    width: 24%;
+    top: 26%;
+  }
+}
+@media (max-width: 600px) {
+  .journey {
+    padding: 28px 4.5vw 40px;
+  }
+  .card {
+    padding: 22px 5vw;
+  }
+  .card h2 {
+    font-size: clamp(22px, 6vw, 29px);
+  }
+  .card p {
+    font-size: 15px;
+    max-width: none;
+    margin-bottom: 0;
+  }
+  .device {
+    position: relative;
+    inset: auto;
+    width: 90%;
+    max-width: 305px;
+    align-self: center;
+    order: 1;
+    margin: -1% 0 -4%;
+  }
+  .card h3,
+  .card ul,
+  .button {
+    order: 2;
+  }
+  .card ul {
+    width: 100%;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .workflow > p {
+    font-size: 15px;
+  }
+  .workflow li p {
+    max-width: 16ch;
+    margin-inline: auto;
+  }
+  .environment {
+    height: 42%;
+  }
+}
+@media (pointer: coarse) {
+  .floating,
+  .orbit,
+  .window,
+  .symbol,
+  .phone {
+    animation: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journey *,
+  .journey *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .journey .card:hover,
+  .journey .button:hover,
+  .workflow li:hover .platform {
+    transform: none;
+  }
+}
